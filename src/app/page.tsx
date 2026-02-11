@@ -150,27 +150,19 @@ export default function Home() {
                         <p className="text-gray-600 dark:text-gray-300 mt-1">
                           {obj.description}
                         </p>
-                        {obj.text && (
-                          <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
-                            <span className="font-semibold">Texto:</span> {obj.text}
-                          </p>
-                        )}
-                        <div className="flex flex-wrap gap-2 mt-2">
-                          {obj.colors.map((color, i) => (
+                        {obj.isCar !== null && obj.isCar !== undefined && (
+                          <div className="mt-3">
                             <span
-                              key={i}
-                              className="px-3 py-1 text-xs font-medium rounded-full"
-                              style={{
-                                backgroundColor: color,
-                                color: ["white", "black", "yellow", "cyan", "lime"].includes(color.toLowerCase())
-                                  ? "black"
-                                  : "white",
-                              }}
+                              className={`px-3 py-1 text-sm font-medium rounded-full ${
+                                obj.isCar
+                                  ? "bg-green-100 dark:bg-green-800 text-green-800 dark:text-green-100"
+                                  : "bg-gray-100 dark:bg-gray-600 text-gray-800 dark:text-gray-200"
+                              }`}
                             >
-                              {color}
+                              {obj.isCar ? "🚗 É um carro" : "❌ Não é um carro"}
                             </span>
-                          ))}
-                        </div>
+                          </div>
+                        )}
                       </div>
                     ))}
                   </div>

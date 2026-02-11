@@ -22,7 +22,7 @@ export const POST = simpleEndpoint<Input>(async ({ system, imageUrl }) => {
       schema: z.object({
         objects: z
           .array(ImageObjectSchema)
-          .describe("list of objects in the image"),
+          .describe("No maximo 3 objetos encontrados na imagem. Todos os campos devem ser preenchidos. Se não tiver certeza sobre algum campo, faça a melhor suposição possível com base na imagem."),
       }),
     },
   });
